@@ -6,23 +6,63 @@ import {
     logoutUser,
     refreshAccessToken,
     verifyEmail,
-    resendVerificationEmail
-} from "../controllers/auth.controller.js";
-import {
+    resendVerificationEmail,
     forgotPassword,
     resetPassword
 } from "../controllers/auth.controller.js";
-import { loginLimiter } from "../middleware/rateLimit.middleware.js";
+
+
+import {
+    loginLimiter,
+    registerLimiter,
+    forgotPasswordLimiter,
+    resendVerificationLimiter,
+    verifyEmailLimiter,
+    resetPasswordLimiter
+} from "../middleware/rateLimit.middleware.js";
+
+
 
 const router = express.Router();
 
-router.post("/register", registerUser);
-router.post("/login",loginLimiter,loginUser);
-router.post("/verify-email", verifyEmail);
-router.post("/resend-verification", resendVerificationEmail);
-router.post("/forgot-password", forgotPassword);
+router.post(
+    "/register",
+    registerLimiter,
+    registerUser
+);
 
-router.post("/reset-password", resetPassword);
+router.post("/login",loginLimiter,loginUser);
+
+
+router.post(
+    "/verify-email",
+    verifyEmailLimiter,
+    verifyEmail
+);
+
+
+router.post(
+    "/resend-verification",
+    resendVerificationLimiter,
+    resendVerificationEmail
+);
+
+
+router.post(
+    "/forgot-password",
+    forgotPasswordLimiter,
+    forgotPassword
+);
+
+
+
+router.post(
+    "/reset-password",
+    resetPasswordLimiter,
+    resetPassword
+);
+
+
 router.post("/refresh", refreshAccessToken);
 router.post("/logout", logoutUser);
 
