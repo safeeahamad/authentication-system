@@ -78,10 +78,11 @@ if (redisStatus !== "PONG") {
 console.log("Redis is ready");
 
 
+
 // CSRF token endpoint
 app.get("/api/csrf-token", (req, res) => {
     const csrfToken = generateCsrfToken(req, res);
-
+    
     res.status(200).json({
         success: true,
         csrfToken
@@ -95,6 +96,12 @@ app.get("/api/csrf-token", (req, res) => {
 // CSRF protection
 app.use("/api", doubleCsrfProtection);
 
+app.get("/", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Authentication Backend is running"
+    });
+});
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/user", userRoutes);
