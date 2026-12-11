@@ -23,7 +23,7 @@ const requiredEnvVariables = [
 
 if (process.env.NODE_ENV === "production") {
     requiredEnvVariables.push(
-        "MONGO_URI",
+        "MONGODB_URI",
         "REDIS_URL"
     );
 }
