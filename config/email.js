@@ -1,20 +1,23 @@
+
 import "dotenv/config";
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 
-const transporter = nodemailer.createTransport({
-    host: process.env.EMAIL_HOST,
-    port: Number(process.env.EMAIL_PORT),
-    secure: Number(process.env.EMAIL_PORT) === 465,
+const resend = new Resend(process.env.RESEND_API_KEY);
 
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
+const sendEmail = async ({ to, subject, html }) => {
+    const { data, error } = await resend.emails.send({
+        from: process.env.EMAIL_FROM,
+        to: [to],
+        subject,
+        html
+    });
+
+    if (error) {
+        console.error("Resend Email Error:", error);
+        throw new Error(error.message);
     }
-});
 
-export default transporter;
+    return data;
+};
 
-
-
-
-
+export default sendEmail;

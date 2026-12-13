@@ -1,13 +1,12 @@
 
-import transporter from "../config/email.js";
+import sendEmail from "../config/email.js";
 
 const sendPasswordResetEmail = async (email, token) => {
 
     const resetLink =
         `${process.env.CLIENT_URL}/reset-password?token=${encodeURIComponent(token)}`;
 
-    await transporter.sendMail({
-        from: process.env.EMAIL_USER,
+    await sendEmail({
         to: email,
         subject: "Reset Your Password",
 

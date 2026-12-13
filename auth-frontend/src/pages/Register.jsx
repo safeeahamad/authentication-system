@@ -60,7 +60,7 @@ function Register() {
                     value={form.name}
                     onChange={handleChange}
                     required
-                />
+                /> <br /><br />
 
                 <input
                     name="email"
@@ -70,6 +70,7 @@ function Register() {
                     onChange={handleChange}
                     required
                 />
+                <br /><br />
 
                 <input
                     name="password"
@@ -80,7 +81,7 @@ function Register() {
                     minLength={8}
                     required
                 />
-
+<br /><br />
                 <button disabled={loading}>
                     {loading ? "Registering..." : "Register"}
                 </button>

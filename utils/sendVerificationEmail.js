@@ -1,12 +1,12 @@
-import transporter from "../config/email.js";
+
+import sendEmail from "../config/email.js";
 
 const sendVerificationEmail = async (email, token) => {
 
     const verificationLink =
         `${process.env.CLIENT_URL}/verify-email?token=${encodeURIComponent(token)}`;
 
-    await transporter.sendMail({
-        from: process.env.EMAIL_USER,
+    await sendEmail({
         to: email,
         subject: "Verify your email address",
 
